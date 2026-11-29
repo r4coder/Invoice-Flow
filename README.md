@@ -3,7 +3,6 @@
 Upload an invoice, see the fields pulled out of it, and see at a glance what is safe to approve and what needs a human look.
 
 **Live Demo:** [Invoice Flow](https://invoice-flow-one-jet.vercel.app/)
-**Repo checklist:** this README · [QUESTIONS_AND_ASSUMPTIONS.md](QUESTIONS_AND_ASSUMPTIONS.md) · [VERIFICATION_LOG.md](VERIFICATION_LOG.md) · live link or recording
 
 ## The problem, in my words
 A council accounts-payable clerk handles a steady stream of supplier invoices. Most are fine. A few are wrong in ways that cost money: lines that don't add up, a duplicate, a changed VAT rate, a date that doesn't make sense. Today the clerk has to re-key and eyeball every one. Invoice Flow should do the typing and the arithmetic, and tell the clerk **where to spend their attention**.
