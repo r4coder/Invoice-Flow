@@ -78,13 +78,4 @@ npm run samples      # regenerate sample PDFs (needs python3, reportlab, pillow)
 6. Click a value to highlight where it sits on the PDF preview.
 7. Accessibility audit against WCAG 2.2 AA, with clerks in the room.
 
-**Live link:** `<paste your Vercel link here, e.g. https://invoice-flow.vercel.app>`
-The site is plain static files, so it deploys free on Vercel (steps in "What I built and how to run it"). Use the sample buttons under the upload box to try it without any files.
-
-Include this if deployment isn't possible, and it's a good backup either way. Keep it to 3 to 5 minutes. Suggested run:
-1. Upload `01_clean.pdf`: "Looks safe to approve". Point at the checklist and the "From:" source lines.
-2. Upload `02_math_error.pdf`: red, "Don't approve yet". The lines don't add up to the subtotal.
-3. Upload `05_messy_minimal.pdf`: amber, with no table header and no VAT.
-4. Upload `08_scanned_image_only.pdf`: red, because a scan can't be read and goes to a person.
-5. Open `10_line_math.pdf`, tick the box and approve it. Upload it again to show the duplicate stop.
-6. Say in one sentence what the tool can't do: it checks that an invoice is consistent, not that it is genuine.
+**Demo Video:** ``
