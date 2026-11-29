@@ -52,4 +52,4 @@ I couldn't ask the council anything, so this is the list I would take to a first
 | A12 | No supplier master is available, so the tool **can't tell a real supplier from a fake one or spot changed bank details**. It doesn't read bank details at all. | known limit |
 | A13 | Credit notes (negative totals) are flagged amber, not handled as a separate flow. | `credit` flag |
 | A14 | Privacy first: everything runs in the browser, with no server and no AI API, so no invoice data leaves the machine. The trade-off is lower flexibility on odd layouts than a language model would have. | architecture |
-| A15 | Free hosting means static hosting (GitHub Pages). The PDF library and one font load from public CDNs. | `index.html` |
+| A15 | Free hosting means static hosting (Vercel). The PDF library and one font load from public CDNs. | `index.html` |
