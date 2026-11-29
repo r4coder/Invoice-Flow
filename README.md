@@ -2,7 +2,7 @@
 
 Upload an invoice, see the fields pulled out of it, and see at a glance what is safe to approve and what needs a human look.
 
-**Live link:** `https://invoice-flow-one-jet.vercel.app/`  
+**Live Demo:** [Invoice Flow](https://invoice-flow-one-jet.vercel.app/)
 **Screen recording (if the live link doesn't work for you, or as a backup):** `<paste link here>`  
 **Repo checklist:** this README · [QUESTIONS_AND_ASSUMPTIONS.md](QUESTIONS_AND_ASSUMPTIONS.md) · [VERIFICATION_LOG.md](VERIFICATION_LOG.md) · live link or recording
 
