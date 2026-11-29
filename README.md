@@ -77,5 +77,3 @@ npm run samples      # regenerate sample PDFs (needs python3, reportlab, pillow)
 5. A proper audit trail and shared duplicate check (server side, UK-hosted).
 6. Click a value to highlight where it sits on the PDF preview.
 7. Accessibility audit against WCAG 2.2 AA, with clerks in the room.
-
-**Demo Video:** ``
