@@ -2,10 +2,12 @@
 
 Upload an invoice, see the fields pulled out of it, and see at a glance what is safe to approve and what needs a human look.
 
-**Live:** `<paste your GitHub Pages link here>`  ·  **Demo video:** `<paste link here>`
+**Live link:** `<paste your GitHub Pages link here>`  
+**Screen recording (if the live link doesn't work for you, or as a backup):** `<paste link here>`  
+**Repo checklist:** this README · [QUESTIONS_AND_ASSUMPTIONS.md](QUESTIONS_AND_ASSUMPTIONS.md) · [VERIFICATION_LOG.md](VERIFICATION_LOG.md) · live link or recording
 
 ## The problem, in my words
-A council accounts-payable clerk handles a steady stream of supplier invoices. Most are fine. A few are wrong in ways that cost money: lines that don't add up, a duplicate, a changed VAT rate, a date that doesn't make sense. Today the clerk has to re-key and eyeball every one. The tool should do the typing and the arithmetic, and tell the clerk **where to spend their attention**.
+A council accounts-payable clerk handles a steady stream of supplier invoices. Most are fine. A few are wrong in ways that cost money: lines that don't add up, a duplicate, a changed VAT rate, a date that doesn't make sense. Today the clerk has to re-key and eyeball every one. Invoice Flow should do the typing and the arithmetic, and tell the clerk **where to spend their attention**.
 
 The key design decision: the tool is allowed to be cautious, never confident without evidence. A wrong "safe" costs money; a wrong "check" costs thirty seconds. So it never approves anything by itself, and every extracted value shows the line of the invoice it came from.
 
@@ -71,5 +73,16 @@ npm run samples      # regenerate sample PDFs (needs python3, reportlab, pillow)
 6. Click a value to highlight where it sits on the PDF preview.
 7. Accessibility audit against WCAG 2.2 AA, with clerks in the room.
 
-## Demo: <link to a 3–5 minute video>
-Suggested run: upload 01 (safe) → 02 (red: lines vs subtotal) → 05 (messy, amber) → 08 (scan, red) → approve 10 after ticking the box → upload 10 again to show the duplicate stop.
+## Demo: live link and short screen recording
+
+**Live link:** `<paste your GitHub Pages link here>`
+The site is plain static files, so it deploys free on GitHub Pages (steps in "What I built and how to run it"). Use the sample buttons under the upload box to try it without any files.
+
+**Screen recording:** `<paste link here>`
+Include this if deployment isn't possible, and it's a good backup either way. Keep it to 3 to 5 minutes. Suggested run:
+1. Upload `01_clean.pdf`: "Looks safe to approve". Point at the checklist and the "From:" source lines.
+2. Upload `02_math_error.pdf`: red, "Don't approve yet". The lines don't add up to the subtotal.
+3. Upload `05_messy_minimal.pdf`: amber, with no table header and no VAT.
+4. Upload `08_scanned_image_only.pdf`: red, because a scan can't be read and goes to a person.
+5. Open `10_line_math.pdf`, tick the box and approve it. Upload it again to show the duplicate stop.
+6. Say in one sentence what the tool can't do: it checks that an invoice is consistent, not that it is genuine.
