@@ -1,8 +1,8 @@
-# The Invoice That Almost Got Paid: Ritheesh Reddy Kura
+# Invoice Flow: <Your name>
 
 Upload an invoice, see the fields pulled out of it, and see at a glance what is safe to approve and what needs a human look.
 
-**Live link:** `<paste your GitHub Pages link here>`  
+**Live link:** `<paste your Vercel link here, e.g. https://invoice-flow.vercel.app>`  
 **Screen recording (if the live link doesn't work for you, or as a backup):** `<paste link here>`  
 **Repo checklist:** this README · [QUESTIONS_AND_ASSUMPTIONS.md](QUESTIONS_AND_ASSUMPTIONS.md) · [VERIFICATION_LOG.md](VERIFICATION_LOG.md) · live link or recording
 
@@ -48,7 +48,12 @@ npm test             # runs all 10 samples + duplicate tests
 npm run samples      # regenerate sample PDFs (needs python3, reportlab, pillow)
 ```
 
-**Deploy (free).** Push to GitHub, then Settings → Pages → Source: "GitHub Actions". `.github/workflows/pages.yml` publishes on every push to `main`. Netlify or Cloudflare Pages work too: just point them at the repo root with no build step.
+**Deploy (free, on Vercel).** The app is plain static files, so there is no build step.
+1. Push the repo to GitHub.
+2. On vercel.com, click **Add New → Project** and import the repo.
+3. Set **Framework Preset** to **Other**. Leave **Build Command** and **Output Directory** empty, and **Root Directory** as `./`.
+4. Click **Deploy**. You get a link like `https://invoice-flow.vercel.app`. Every push to `main` redeploys it automatically.
+5. Open the link and click a sample button to check that the PDFs load.
 
 ## How I checked it works
 10 invoices, including 6 deliberately messy ones, tested against hand-written ground truth, plus duplicate tests and a headless-browser run of the real UI. All 100 values matched after one fix (credit-note numbers). Full detail, including what went wrong and what the tests do **not** prove, is in [VERIFICATION_LOG.md](VERIFICATION_LOG.md). The important caveat: I wrote both the samples and the extractor, so real invoices will be harder.
@@ -75,8 +80,8 @@ npm run samples      # regenerate sample PDFs (needs python3, reportlab, pillow)
 
 ## Demo: live link and short screen recording
 
-**Live link:** `<paste your GitHub Pages link here>`
-The site is plain static files, so it deploys free on GitHub Pages (steps in "What I built and how to run it"). Use the sample buttons under the upload box to try it without any files.
+**Live link:** `<paste your Vercel link here, e.g. https://invoice-flow.vercel.app>`
+The site is plain static files, so it deploys free on Vercel (steps in "What I built and how to run it"). Use the sample buttons under the upload box to try it without any files.
 
 **Screen recording:** `<paste link here>`
 Include this if deployment isn't possible, and it's a good backup either way. Keep it to 3 to 5 minutes. Suggested run:
