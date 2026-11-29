@@ -1,4 +1,4 @@
-# Invoice check: <Your name>
+# Invoice Flow: <Your name>
 
 Upload an invoice, see the fields pulled out of it, and see at a glance what is safe to approve and what needs a human look.
 
