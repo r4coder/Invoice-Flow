@@ -1,5 +1,5 @@
 {
-  "name": "invoice-check",
+  "name": "invoice-flow",
   "version": "0.1.0",
   "description": "Upload an invoice, see the extracted fields, and see what is safe to approve.",
   "private": true,
