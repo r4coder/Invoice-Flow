@@ -1,4 +1,4 @@
-# Invoice Flow: Ritheesh Reddy Kura
+# The Invoice That Almost Got Paid: Ritheesh Reddy Kura
 
 Upload an invoice, see the fields pulled out of it, and see at a glance what is safe to approve and what needs a human look.
 
