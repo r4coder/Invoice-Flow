@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f7;--panel:#fff;--text:#0d1b2a;--muted:#5a6b7c;--line:#dbe3ec;--accent:#0e7c86;--accent-ink:#fff;
+--ok:#14804a;--ok-bg:#e3f5ea;--warn:#9a5b00;--warn-bg:#fff2d9;--bad:#b3261e;--bad-bg:#fde8e6;--shadow:0 6px 24px rgba(13,27,42,.10)}
+@media(prefers-color-scheme:dark){:root{--bg:#0a121b;--panel:#142030;--text:#e9f0f7;--muted:#94a7b9;--line:#26374a;--accent:#4cc3cf;--accent-ink:#06222a;
+--ok:#6fd49b;--ok-bg:#10301f;--warn:#f2b955;--warn-bg:#382a0c;--bad:#ff9d95;--bad-bg:#3c1612;--shadow:0 6px 24px rgba(0,0,0,.45)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "Manrope",system-ui,sans-serif}
+.hero{background:radial-gradient(1200px 400px at 85% -20%,#1d5f7a 0,transparent 60%),linear-gradient(160deg,#0b1826,#12304a);color:#fff;padding:28px 24px 30px}
+.wrap{max-width:1280px;margin:0 auto}
+.brand{display:flex;flex-direction:column;gap:2px;margin-bottom:18px}
+.brand h1{margin:0;font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+.brand p{margin:0;color:#a9c3d8;font-size:.9rem}
+#drop{display:flex;align-items:center;gap:20px;flex-wrap:wrap;border:1.5px dashed rgba(255,255,255,.4);background:rgba(255,255,255,.06);border-radius:16px;padding:22px 24px;transition:.15s}
+#drop.over{background:rgba(255,255,255,.16);border-color:#fff;transform:scale(1.005)}
+#drop svg{flex:none}
+#drop h2{margin:0;font-size:1.25rem;font-weight:800}
+#drop p{margin:2px 0 0;color:#b8cfe0;font-size:.9rem}
+#drop .grow{flex:1;min-width:220px}
+button,.btn{font:inherit;font-weight:700;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:10px 18px;border-radius:10px;cursor:pointer;transition:transform .12s,filter .12s}
+button:hover,.btn:hover{filter:brightness(1.08)}button:active,.btn:active{transform:translateY(1px)}
+button.ghost{background:transparent;color:var(--accent)}button:disabled{opacity:.4;cursor:not-allowed}
+#drop .btn{background:#fff;color:#0b1826;border-color:#fff}
+:focus-visible{outline:3px solid #7fd6e0;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.chips span{color:#a9c3d8;font-size:.85rem;margin-right:4px}
+.chips button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);padding:5px 12px;font-size:.82rem;font-weight:500;border-radius:999px}
+main{display:grid;grid-template-columns:minmax(280px,4fr) minmax(360px,8fr);gap:22px;padding:22px 24px;max-width:1280px;margin:0 auto;align-items:start}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:14px}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel h2,.panel h3{margin:0 0 12px;font-size:1rem;font-weight:800}
+.stack>*+*{margin-top:16px}
+.side{position:sticky;top:16px}
+@media(max-width:900px){.side{position:static}}
+#paper{background:var(--panel);padding:10px;border-radius:10px;border:1px solid var(--line);box-shadow:var(--shadow)}
+#preview,#imgpreview{display:none;width:100%;border-radius:4px}
+#paperempty{color:var(--muted);text-align:center;padding:50px 10px;font-size:.9rem}
+.hint{color:var(--muted);font-size:.85rem}
+.verdict{display:flex;gap:20px;align-items:center;flex-wrap:wrap;border-radius:16px;padding:22px;border:1px solid;box-shadow:var(--shadow);animation:rise .45s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.verdict{animation:none}.ring .arc{transition:none!important}}
+.v-ready{background:var(--ok-bg);border-color:var(--ok);--c:var(--ok)}
+.v-review{background:var(--warn-bg);border-color:var(--warn);--c:var(--warn)}
+.v-hold{background:var(--bad-bg);border-color:var(--bad);--c:var(--bad)}
+.ring{position:relative;width:104px;height:104px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .arc{stroke:var(--c);transition:stroke-dasharray 1s cubic-bezier(.2,.8,.2,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:1.5rem;font-weight:800;color:var(--c)}
+.verdict h2{margin:0;font-size:1.9rem;line-height:1.1;font-weight:800;letter-spacing:-.02em;color:var(--c)}
+.verdict p{margin:6px 0 0;color:var(--text)}
+.verdict .file{color:var(--muted);font-size:.8rem;margin-top:8px}
+.checks{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid color-mix(in srgb,var(--c) 30%,transparent);display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px 16px;width:100%}
+.checks li{display:flex;gap:9px;align-items:center;font-size:.9rem}
+.checks i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.75rem;color:#fff}
+.k-ok i{background:var(--ok)}.k-check i{background:var(--warn)}.k-stop i{background:var(--bad)}.k-skip i{background:var(--muted)}
+@media(prefers-color-scheme:dark){.checks i{color:#0a121b}}
+.flags{list-style:none;padding:0;margin:0}
+.flags li{padding:10px 12px;margin-bottom:8px;border-radius:10px;border-left:5px solid;background:var(--bg);font-size:.95rem}
+.flags .stop{border-color:var(--bad)}.flags .check{border-color:var(--warn)}.flags .note{border-color:var(--line);color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-top:4px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--panel)}
+.tile.s-found{border-top-color:var(--ok)}.tile.s-check{border-top-color:var(--warn)}.tile.s-stop{border-top-color:var(--bad)}
+.tile .l{font-size:.78rem;color:var(--muted);font-weight:700}
+.tile .v{font-size:1.1rem;font-weight:800;margin:2px 0;word-break:break-word;font-variant-numeric:tabular-nums}
+.tile .v.none{color:var(--muted);font-weight:500;font-size:.95rem}
+.tile .s{font-size:.78rem;font-weight:700}
+.s-found .s{color:var(--ok)}.s-check .s{color:var(--warn)}.s-stop .s{color:var(--bad)}.s-note .s,.s-missing .s{color:var(--muted)}
+.tile .ev{display:block;color:var(--muted);font-size:.72rem;margin-top:4px;word-break:break-word}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--muted);font-size:.8rem}
+.num{text-align:right!important;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.flagged td{background:var(--warn-bg)}
+.ev2{display:block;color:var(--muted);font-size:.78rem}
+.eq{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.eq .b{flex:1;min-width:130px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.eq .b span{display:block;font-size:.76rem;color:var(--muted);font-weight:700}
+.eq .b b{font-size:1.2rem;font-weight:800;font-variant-numeric:tabular-nums}
+.eq .b em{display:block;font-style:normal;font-size:.76rem;font-weight:800;margin-top:2px}
+.eq .b.good{border-color:var(--ok)}.eq .b.good em{color:var(--ok)}
+.eq .b.badb{border-color:var(--bad);background:var(--bad-bg)}.eq .b.badb em{color:var(--bad)}
+.eq .op{align-self:center;font-size:1.4rem;color:var(--muted);font-weight:800}
+.decide{position:sticky;bottom:12px;box-shadow:var(--shadow);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.decide label{display:flex;gap:8px;align-items:center;font-weight:500}
+.legend{display:grid;gap:12px}
+.legend div{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:12px;border:1px solid}
+.legend b{display:block;font-size:1.05rem}
+.legend i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff}
+.legend .a{background:var(--ok-bg);border-color:var(--ok)}.legend .a i{background:var(--ok)}
+.legend .b{background:var(--warn-bg);border-color:var(--warn)}.legend .b i{background:var(--warn)}
+.legend .c{background:var(--bad-bg);border-color:var(--bad)}.legend .c i{background:var(--bad)}
+#log{padding-left:18px;margin:0;font-size:.85rem;color:var(--muted)}
+
+/* ---- motion + depth ---- */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 25% 45%,rgba(47,191,200,.38),transparent 38%),radial-gradient(circle at 75% 55%,rgba(110,99,241,.34),transparent 38%),radial-gradient(circle at 55% 20%,rgba(47,191,113,.18),transparent 30%);filter:blur(24px);animation:drift 16s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:38px 38px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 75%)}
+.hero .wrap{position:relative;z-index:1}
+@keyframes drift{from{transform:translate3d(-4%,-2%,0) rotate(0)}to{transform:translate3d(4%,3%,0) rotate(8deg)}}
+.brand h1{font-size:2rem;background:linear-gradient(90deg,#fff,#8fe3ec 60%,#b9b4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#drop{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 40px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.15)}
+#drop:hover{border-color:rgba(255,255,255,.75)}
+#drop svg{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px)}}
+.chips button:hover{background:rgba(255,255,255,.22);transform:translateY(-1px)}
+#paper{position:relative;overflow:hidden}
+#paper.scan::after{content:"";position:absolute;left:0;right:0;top:-80px;height:80px;pointer-events:none;background:linear-gradient(transparent,rgba(47,191,200,.5));border-bottom:2px solid #2fbfc8;box-shadow:0 6px 18px rgba(47,191,200,.6);animation:sweep .8s ease-in-out}
+@keyframes sweep{to{top:100%}}
+.checks li,.tile{opacity:0;animation:pop .5s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i,0)*70ms + .15s)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+#results>.panel{animation:rise .55s ease-out both}
+#results>:nth-child(3){animation-delay:.1s}#results>:nth-child(4){animation-delay:.2s}#results>:nth-child(5){animation-delay:.3s}#results>:nth-child(6){animation-delay:.4s}
+.v-ready{animation:rise .45s ease-out,glow 2.8s ease-in-out .6s infinite}
+@keyframes glow{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--ok) 16%,transparent),var(--shadow)}}
+.tile{transition:transform .18s,box-shadow .18s}.tile:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.panel{transition:box-shadow .2s}.panel:hover{box-shadow:var(--shadow)}
+tr:hover td{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.decide{backdrop-filter:blur(10px)}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;background:#0d1b2a;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;box-shadow:var(--shadow);pointer-events:none;transition:.3s;z-index:9}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.checks li,.tile{opacity:1}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+  <div class="brand"><h1>Invoice check</h1><p>Read in your browser. Nothing is uploaded or stored on a server.</p></div>
+  <div id="drop">
+    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true"><rect x="10" y="5" width="30" height="40" rx="4" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".8" stroke-width="2"/><path d="M17 17h16M17 24h16M17 31h9" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/><circle cx="40" cy="40" r="11" fill="#2fbf71"/><path d="m34.5 40 4 4 7-8" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="grow"><h2>Drop an invoice to check it</h2><p>Text PDFs are read in seconds. Scans and photos are sent to a person.</p></div>
+    <label class="btn" for="file" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">Choose a file</label>
+    <input id="file" type="file" accept=".pdf,.txt,image/*" hidden>
+  </div>
+  <div class="chips" id="samples" aria-label="Sample invoices"></div>
+</div></div>
+
+<main>
+  <div class="side stack">
+    <div id="paper"><div id="paperempty">The invoice appears here so you can compare it with the results.</div><canvas id="preview" aria-label="Preview of the first page"></canvas><img id="imgpreview" alt="Uploaded image"></div>
+    <div class="panel"><h3>Handled in this browser</h3><ul id="log"></ul><p class="hint" id="logempty" style="margin:0">Nothing yet. Decisions are used to spot duplicates.</p><p style="margin:10px 0 0"><button class="ghost" id="clear" type="button" style="padding:5px 12px;font-size:.85rem">Clear list</button></p></div>
+  </div>
+  <div id="results" class="stack">
+    <div class="panel"><h2>How to read the result</h2><div class="legend">
+      <div class="a"><i>✓</i><span><b>Looks safe to approve</b>Everything needed was found and the figures add up. You still confirm and click approve.</span></div>
+      <div class="b"><i>!</i><span><b>Needs a human look</b>Something is uncertain, such as a missing field or an unusual VAT rate. Check it against the PDF first.</span></div>
+      <div class="c"><i>✕</i><span><b>Don’t approve yet</b>Something is wrong, such as totals that don’t add up or a duplicate. Send it on instead.</span></div>
+    </div></div>
+  </div>
+</main>
+
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="extractor.js"></script>
+<script>
+const SAMPLES=[["01_clean.pdf","Clean"],["02_math_error.pdf","Lines ≠ subtotal"],["03_stacked_labels.pdf","Stacked labels"],["04_usd_discount.pdf","USD + US dates"],["05_messy_minimal.pdf","Messy, no table"],["06_bad_dates_old_vat.pdf","Bad dates, old VAT"],["07_credit_note.pdf","Credit note"],["08_scanned_image_only.pdf","Scanned image"],["09_high_value.pdf","High value"],["10_line_math.pdf","Line maths wrong"]];
+pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const HKEY="invoice-check-history";let history=[];
+try{history=JSON.parse(localStorage.getItem(HKEY)||"[]")}catch(e){history=[]}
+const saveHistory=()=>{try{localStorage.setItem(HKEY,JSON.stringify(history))}catch(e){}};
+
+$("samples").innerHTML='<span>Try a sample:</span>'+SAMPLES.map(([f,l])=>`<button type="button" data-f="${f}">${esc(l)}</button>`).join("");
+$("samples").addEventListener("click",async e=>{const f=e.target.dataset.f;if(!f)return;
+  try{const buf=await(await fetch("samples/"+f)).arrayBuffer();await processPdf(new Uint8Array(buf),f)}
+  catch(err){showError("Couldn’t load the sample. Serve this folder over http (python3 -m http.server 8123) rather than opening the file directly.")}});
+$("file").addEventListener("change",e=>e.target.files[0]&&handleFile(e.target.files[0]));
+const drop=$("drop");
+["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>e.dataTransfer.files[0]&&handleFile(e.dataTransfer.files[0]));
+$("clear").addEventListener("click",()=>{history=[];saveHistory();renderLog()});
+
+function showError(msg){$("results").innerHTML=`<div class="verdict v-hold"><div><h2>Couldn’t read that file</h2><p>${esc(msg)}</p></div></div>`}
+function showPaper(kind){$("paperempty").style.display="none";$("preview").style.display=kind==="pdf"?"block":"none";$("imgpreview").style.display=kind==="img"?"block":"none"}
+
+async function handleFile(file){const name=file.name.toLowerCase();
+  try{
+    if(name.endsWith(".pdf"))return processPdf(new Uint8Array(await file.arrayBuffer()),file.name);
+    if(name.endsWith(".txt"))return present(InvoiceExtractor.analyseText(await file.text(),{history}),file.name);
+    if(file.type.startsWith("image/")){$("imgpreview").src=URL.createObjectURL(file);showPaper("img");return present(InvoiceExtractor.analyseLines([],{history}),file.name)}
+    showError("Use a PDF, a .txt file or an image.");
+  }catch(err){console.error(err);showError("This file couldn’t be opened. It may be damaged or password protected.")}}
+
+async function processPdf(bytes,name){
+  const{doc,pages}=await InvoiceExtractor.readPdf(pdfjsLib,bytes.slice());
+  const page=await doc.getPage(1);const v0=page.getViewport({scale:1}),vp=page.getViewport({scale:Math.min(2,640/v0.width*1.5)});
+  const cv=$("preview");cv.width=vp.width;cv.height=vp.height;showPaper("pdf");
+  await page.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise;
+  const pp=$("paper");pp.classList.remove("scan");void pp.offsetWidth;pp.classList.add("scan");
+  await new Promise(r=>setTimeout(r,650));
+  present(InvoiceExtractor.analysePages(pages,{history}),name);}
+
+const fmtDate=iso=>new Date(iso+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+const STATUS={found:"✓ Found",note:"Note",check:"! Check",stop:"✕ Problem",missing:"Not found"};
+const GROUPS=[
+ ["Supplier, invoice number and date found",["no_vendor","vendor_guess","no_number","number_guess","no_date"]],
+ ["Total found",["no_total"]],
+ ["Line items add up and make sense",["no_lines","no_header","line_math","lines_vs_subtotal"]],
+ ["Subtotal + VAT = total, VAT rate normal",["total_math","total_vs_lines","vat_rate","vat_label","due_vs_total","multi_total"]],
+ ["Dates make sense",["future","stale","due_before","date_swapped","date_ambiguous"]],
+ ["Not a duplicate",["duplicate","maybe_dup"]],
+ ["Normal value, currency and type",["high_value","credit","zero","foreign"]]];
+
+function present(r,name){
+  const cur=r.currency||"GBP",F=r.fields||{},t=r.totals||{};
+  const money=n=>n==null?"–":new Intl.NumberFormat("en-GB",{style:"currency",currency:cur}).format(n);
+  const worst=field=>{const fl=r.flags.filter(f=>f.field===field);return fl.some(f=>f.level==="stop")?"stop":fl.some(f=>f.level==="check")?"check":fl.length?"note":null};
+  const stat=(field,has)=>{const w=worst(field);return w==="note"&&has?"found":w||(has?"found":"missing")};
+  let ti=0;const tile=(label,key,display,f,ev)=>{const has=display!=null&&display!=="–"&&display!==undefined;const s=stat(key,has);
+    return `<div class="tile s-${s}" style="--i:${ti++}"><div class="l">${label}</div><div class="v ${has?"":"none"}"${key==="total"&&t.total!=null?` data-count="${t.total}" data-fmt="money"`:""}>${has?esc(display):"Not found"}</div><div class="s">${STATUS[s]}</div>${has&&ev?`<span class="ev">From: ${esc(ev)}</span>`:""}</div>`};
+
+  const noText=r.flags.some(f=>f.code==="no_text");
+  const checks=GROUPS.map(([label,codes])=>{const fl=r.flags.filter(f=>codes.includes(f.code));
+    const s=noText?"skip":fl.some(f=>f.level==="stop")?"stop":fl.some(f=>f.level==="check")?"check":"ok";return{label,s}});
+  const passed=checks.filter(c=>c.s==="ok").length,pct=passed/checks.length,C=2*Math.PI*44;
+  const counts={stop:0,check:0,note:0};r.flags.forEach(f=>counts[f.level]++);
+  const V={ready:["v-ready","Looks safe to approve","Everything needed was found and the figures add up. Compare the supplier and total with the PDF, then approve."],
+    review:["v-review","Needs a human look",`${counts.check} thing${counts.check===1?"":"s"} to check before approving. They’re listed below.`],
+    hold:["v-hold","Don’t approve yet",`${counts.stop} problem${counts.stop===1?"":"s"} found. Send this to a supervisor or the supplier.`]}[r.verdict];
+  const ICON={ok:"✓",check:"!",stop:"✕",skip:"–"};
+
+  const cmp=(a,b)=>a==null||b==null?"":Math.abs(a-b)<=0.02;
+  const eqb=(label,val,ok)=>`<div class="b ${ok===true?"good":ok===false?"badb":""}"><span>${label}</span><b>${val}</b>${ok===true?"<em>✓ matches</em>":ok===false?"<em>✕ doesn’t match</em>":""}</div>`;
+  const lines=(r.items||[]).map(it=>`<tr class="${it.flags.length?"flagged":""}"><td>${esc(it.description)}${it.flags.length?`<span class="ev2">⚠ ${esc(it.flags.join("; "))}</span>`:""}</td><td class="num">${it.qty??"–"}</td><td class="num">${money(it.unit)}</td><td class="num">${money(it.amount)}</td></tr>`).join("");
+
+  $("results").innerHTML=`
+  <div class="verdict ${V[0]}" role="status">
+    <div class="ring"><svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="44" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="9"/><circle class="arc" cx="52" cy="52" r="44" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 ${C}" data-to="${(pct*C).toFixed(1)} ${C.toFixed(1)}"/></svg><b data-count="${passed}" data-fmt="int" data-of="/${checks.length}">${passed}/${checks.length}</b></div>
+    <div style="flex:1;min-width:220px"><h2>${V[1]}</h2><p>${esc(V[2])}</p><div class="file">${esc(name)}</div></div>
+    <ul class="checks">${checks.map((c,i)=>`<li class="k-${c.s}" style="--i:${i}"><i aria-hidden="true">${ICON[c.s]}</i><span>${esc(c.label)}</span></li>`).join("")}</ul>
+  </div>
+  ${r.flags.length?`<div class="panel"><h2>What to look at</h2><ul class="flags">${r.flags.map(f=>`<li class="${f.level}"><b>${{stop:"Problem",check:"Check",note:"Note"}[f.level]}:</b> ${esc(f.message)}</li>`).join("")}</ul></div>`:""}
+  <div class="panel"><h2>Extracted fields</h2><div class="tiles">
+    ${tile("Supplier","vendor",F.vendor&&F.vendor.value,F.vendor,F.vendor&&F.vendor.evidence)}
+    ${tile("Invoice number","invoiceNumber",F.invoiceNumber&&F.invoiceNumber.value,F.invoiceNumber,F.invoiceNumber&&F.invoiceNumber.evidence)}
+    ${tile("Total","total",t.total==null?null:money(t.total),null,t.evidence&&t.evidence.total)}
+    ${tile("Invoice date","invoiceDate",F.invoiceDate&&fmtDate(F.invoiceDate.iso),F.invoiceDate,F.invoiceDate&&F.invoiceDate.evidence)}
+    ${tile("Due date","dueDate",F.dueDate&&fmtDate(F.dueDate.iso),F.dueDate,F.dueDate&&F.dueDate.evidence)}
+    ${tile("PO number","poNumber",F.poNumber&&F.poNumber.value,F.poNumber,F.poNumber&&F.poNumber.evidence)}
+  </div></div>
+  <div class="panel"><h2>Line items</h2>${lines?`<table><thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Amount</th></tr></thead><tbody>${lines}</tbody></table>`:"<p class='hint'>No line items found.</p>"}</div>
+  <div class="panel"><h2>Do the numbers add up?</h2><div class="eq">
+    ${eqb("Line items",money(r.lineSum),cmp(r.lineSum,t.subtotal)===""?null:cmp(r.lineSum,t.subtotal))}<span class="op">→</span>
+    ${eqb("Subtotal",money(t.subtotal),null)}<span class="op">+</span>
+    ${eqb("VAT"+(t.taxRate!=null?` (${t.taxRate}%)`:""),money(t.tax),null)}<span class="op">=</span>
+    ${eqb("Total on invoice",money(t.total),cmp(r.expectedTotal,t.total)===""?null:cmp(r.expectedTotal,t.total))}
+  </div>${r.expectedTotal!=null?`<p class="hint" style="margin:10px 0 0">Worked out from the parts: ${money(r.expectedTotal)}</p>`:""}</div>
+  <div class="panel decide" id="decide"></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const a=document.querySelector(".arc");if(a)a.setAttribute("stroke-dasharray",a.dataset.to)}));
+  animateCounts(cur);renderDecision(r,name);
+}
+
+function renderDecision(r,name){
+  const box=$("decide");
+  const record=decision=>{const f=r.fields||{};
+    history.unshift({vendorKey:f.vendor?InvoiceExtractor.normVendor(f.vendor.value):"",numberKey:f.invoiceNumber?InvoiceExtractor.normNum(f.invoiceNumber.value):"",
+      number:f.invoiceNumber?f.invoiceNumber.value:"(none)",vendor:f.vendor?f.vendor.value:name,total:r.totals?r.totals.total:null,
+      invoiceDate:f.invoiceDate?f.invoiceDate.iso:null,when:new Date().toLocaleString("en-GB"),decision});
+    saveHistory();renderLog();
+    toast(decision==="Approved"?"✓ Approved and recorded":"Sent for review");
+    box.innerHTML=`<b>${decision==="Approved"?"Approved":"Sent for review"}.</b> <span class="hint">Recorded in this browser.</span>`};
+  if(r.verdict==="ready")box.innerHTML=`<button id="ap" type="button">Approve</button><button id="rv" class="ghost" type="button">Send for review</button>`;
+  else if(r.verdict==="review"){box.innerHTML=`<label><input type="checkbox" id="ck"> I’ve checked the flagged items against the PDF</label><button id="ap" type="button" disabled>Approve anyway</button><button id="rv" type="button" class="ghost">Send for review</button>`;
+    $("ck").addEventListener("change",e=>($("ap").disabled=!e.target.checked))}
+  else box.innerHTML=`<button id="rv" type="button">Send to supervisor</button><span class="hint">Approving is switched off while there are problems.</span>`;
+  if($("ap"))$("ap").addEventListener("click",()=>record("Approved"));
+  $("rv").addEventListener("click",()=>record("Sent for review"));}
+
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),2400)}
+function animateCounts(cur){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  document.querySelectorAll("[data-count]").forEach(el=>{const to=+el.dataset.count,t0=performance.now();
+    const fmt=v=>el.dataset.fmt==="money"?new Intl.NumberFormat("en-GB",{style:"currency",currency:cur}).format(v):Math.round(v)+(el.dataset.of||"");
+    const step=n=>{const k=Math.min(1,(n-t0)/900),e=1-Math.pow(1-k,3);el.textContent=fmt(to*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+function renderLog(){
+  $("log").innerHTML=history.slice(0,12).map(h=>`<li>${esc(h.when)}: ${esc(h.vendor)} ${esc(h.number)}, ${esc(h.decision.toLowerCase())}</li>`).join("");
+  $("logempty").style.display=history.length?"none":"block"}
+renderLog();
+</script>
+</body>
+</html>

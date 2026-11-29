@@ -1,0 +1,12 @@
+{
+  "01_clean.pdf": {"vendor":"Brightway Facilities Ltd","invoiceNumber":"INV-2026-0412","poNumber":"PO-77231","invoiceDate":"2026-10-14","dueDate":"2026-11-13","subtotal":1280.5,"tax":256.1,"total":1536.6,"lines":3,"verdict":"ready"},
+  "02_math_error.pdf": {"vendor":"Northern Print & Signage Ltd","invoiceNumber":"NPS-20931","poNumber":null,"invoiceDate":"2026-10-12","dueDate":"2026-11-11","subtotal":1190,"tax":238,"total":1428,"lines":3,"verdict":"hold"},
+  "03_stacked_labels.pdf": {"vendor":"Oakhill Grounds Maintenance Ltd","invoiceNumber":"OGM/2026/188","poNumber":"PO-80015","invoiceDate":"2026-10-07","dueDate":"2026-11-06","subtotal":895,"tax":179,"total":1074,"lines":2,"verdict":"ready"},
+  "04_usd_discount.pdf": {"vendor":"Meridian Software Inc","invoiceNumber":"MS-55102","poNumber":null,"invoiceDate":"2026-10-21","dueDate":"2026-11-20","subtotal":2160,"tax":null,"total":2160,"lines":2,"verdict":"review"},
+  "05_messy_minimal.pdf": {"vendor":"J Patel Plumbing","invoiceNumber":"1187","poNumber":null,"invoiceDate":"2026-10-05","dueDate":null,"subtotal":null,"tax":null,"total":312.3,"lines":3,"verdict":"review"},
+  "06_bad_dates_old_vat.pdf": {"vendor":"Harbour Stationery Ltd","invoiceNumber":"HS-3310","poNumber":null,"invoiceDate":"2027-12-25","dueDate":"2026-12-01","subtotal":400,"tax":70,"total":470,"lines":2,"verdict":"review"},
+  "07_credit_note.pdf": {"vendor":"Brightway Facilities Ltd","invoiceNumber":"CN-2026-0031","poNumber":null,"invoiceDate":"2026-10-20","dueDate":null,"subtotal":-100,"tax":-20,"total":-120,"lines":1,"verdict":"review"},
+  "08_scanned_image_only.pdf": {"vendor":null,"invoiceNumber":null,"poNumber":null,"invoiceDate":null,"dueDate":null,"subtotal":null,"tax":null,"total":null,"lines":0,"verdict":"hold"},
+  "09_high_value.pdf": {"vendor":"Stonegate Civil Engineering plc","invoiceNumber":"SCE-7781","poNumber":"PO-79002","invoiceDate":"2026-10-30","dueDate":"2026-11-29","subtotal":48000,"tax":9600,"total":57600,"lines":2,"verdict":"review"},
+  "10_line_math.pdf": {"vendor":"Greenfield Landscaping","invoiceNumber":"GL-452","poNumber":null,"invoiceDate":"2026-10-15","dueDate":"2026-11-14","subtotal":620,"tax":124,"total":744,"lines":2,"verdict":"review"}
+}

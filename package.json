@@ -1,0 +1,13 @@
+{
+  "name": "invoice-check",
+  "version": "0.1.0",
+  "description": "Upload an invoice, see the extracted fields, and see what is safe to approve.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "samples": "python3 tests/make_samples.py",
+    "test": "node tests/run.mjs",
+    "serve": "python3 -m http.server 8123"
+  },
+  "devDependencies": { "pdfjs-dist": "3.11.174" }
+}
